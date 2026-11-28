@@ -25,7 +25,7 @@ def main() -> None:
                 const docH = document.documentElement.scrollHeight;
                 const docW = document.documentElement.scrollWidth;
                 const clipped = [];
-                for (const sel of ['.hero-card', '.col', '.atlas-band', '.masthead']) {
+                for (const sel of ['.hero-card', '.col', '.atlas-band', '.masthead', '.timeline']) {
                     for (const el of document.querySelectorAll(sel)) {
                         if (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) {
                             clipped.push({
@@ -66,3 +66,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
