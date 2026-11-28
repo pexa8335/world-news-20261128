@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <title>Saturday, 28 November 2026 — World News Atlas</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1024px;
+      height: 1024px;
+      overflow: hidden;
+      background: #f6f1e6;
+      color: #151821;
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 1024px;
+      height: 1024px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: #f6f1e6;
+    }
+
+    /* MASTHEAD */
+    .masthead {
+      height: 82px;
+      border-top: 4px solid #10243d;
+      border-bottom: 2px solid #10243d;
+      display: grid;
+      grid-template-columns: 168px 1fr 188px;
+      align-items: center;
+      padding: 4px 8px;
+      background: linear-gradient(180deg, #fcf9f2 0%, #f3ecdd 100%);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .masthead::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -5px;
+      height: 1px;
+      background: #10243d;
+    }
+
+    .mast-left {
+      border-right: 1px solid #c9bfae;
+      padding-right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mast-pill {
+      display: inline-block;
+      background: #b42318;
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      padding: 2px 6px;
+      border-radius: 2px;
+      width: fit-content;
+      text-transform: uppercase;
+    }
+
+    .mast-meta {
+      font-size: 10px;
+      font-weight: 700;
+      color: #364152;
+      line-height: 1.25;
+    }
+
+    .mast-center {
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    .mast-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      color: #b42318;
+      text-transform: uppercase;
+      margin-bottom: 1px;
+    }
+
+    .mast-date {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 31px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: #0e2036;
+      line-height: 1.05;
+    }
+
+    .mast-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: #3f4b5e;
+      letter-spacing: 0.4px;
+      margin-top: 3px;
+    }
+
+    .mast-right {
+      border-left: 1px solid #c9bfae;
+      padding-left: 10px;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .edition-box {
+      background: #10243d;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 2px;
+      letter-spacing: 0.6px;
+    }
+
+    .scope-note {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #475467;
+      line-height: 1.25;
+    }
+
+    /* 6 HERO CARDS */
+    .heroes {
+      height: 368px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 180px);
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .hero-card {
+      background: #fffdf8;
+      border: 1px solid #cfc5b4;
+      border-top: 3px solid #10243d;
+      border-radius: 3px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .hero-card.me { border-top-color: #b42318; }
+    .hero-card.eu { border-top-color: #1849a9; }
+    .hero-card.as { border-top-color: #0d6b66; }
+    .hero-card.cr { border-top-color: #b54708; }
+    .hero-card.sp { border-top-color: #6941c6; }
+
+    .hero-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .tag-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .num-badge {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bg-as { background: #0d6b66; }
+    .bg-me { background: #b42318; }
+    .bg-eu { background: #1849a9; }
+    .bg-cr { background: #b54708; }
+    .bg-am { background: #175cd3; }
+    .bg-af { background: #93370d; }
+    .bg-sp { background: #6941c6; }
+
+    .hero-cat {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #344054;
+    }
+
+    .hero-place {
+      font-size: 9px;
+      font-weight: 700;
+      color: #667085;
+      text-transform: uppercase;
+    }
+
+    .hero-svg {
+      width: 100%;
+      height: 76px;
+      border: 1px solid #e7dfd1;
+      border-radius: 2px;
+      background: #f9f6ef;
+      display: block;
+    }
+
+    .hero-title {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.18;
+      color: #0e1726;
+      margin-top: 4px;
+    }
+
+    .hero-fact {
+      font-size: 10.3px;
+      line-height: 1.25;
+      color: #2f3949;
+      margin-top: 2px;
+    }
+
+    .hero-fact strong {
+      color: #0e1726;
+    }
+
+    /* GLOBAL ATLAS STRIP */
+    .atlas-band {
+      height: 172px;
+      flex-shrink: 0;
+      background: #fffdf8;
+      border: 1px solid #cfc5b4;
+      border-radius: 3px;
+      padding: 6px 8px;
+      display: grid;
+      grid-template-columns: 1fr 244px;
+      gap: 10px;
+      align-items: stretch;
+      overflow: hidden;
+    }
+
+    .atlas-map-wrap {
+      position: relative;
+      height: 158px;
+      border: 1px solid #cfd9e3;
+      border-radius: 2px;
+      background: #e6eef5;
+      overflow: hidden;
+    }
+
+    .atlas-map-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .atlas-map-title {
+      position: absolute;
+      top: 4px;
+      left: 6px;
+      background: rgba(16, 36, 61, 0.9);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      padding: 2px 6px;
+      border-radius: 2px;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .atlas-sidebar {
+      height: 158px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 1px solid #ded5c5;
+      padding-left: 9px;
+      overflow: hidden;
+    }
+
+    .sidebar-head {
+      font-family: 'Georgia', serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #10243d;
+      border-bottom: 1.5px solid #10243d;
+      padding-bottom: 2px;
+      margin-bottom: 3px;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5px 5px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #273244;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .pulse-box {
+      background: #f4efe4;
+      border: 1px solid #d9cfbe;
+      border-radius: 2px;
+      padding: 4px 6px;
+    }
+
+    .pulse-title {
+      font-size: 8.8px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #b42318;
+      margin-bottom: 1.5px;
+    }
+
+    .pulse-row {
+      font-size: 9.1px;
+      line-height: 1.24;
+      color: #1f2937;
+    }
+
+    /* 16 REGIONAL DISPATCHES */
+    .dispatches {
+      height: 336px;
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .col {
+      background: #fffdf8;
+      border: 1px solid #cfc5b4;
+      border-radius: 3px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 9px;
+      overflow: hidden;
+    }
+
+    .sec-hdr {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: #10243d;
+      padding: 2.5px 6px;
+      border-radius: 2px;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .sec-hdr.me { background: #b42318; }
+    .sec-hdr.eu { background: #1849a9; }
+    .sec-hdr.am { background: #175cd3; }
+    .sec-hdr.af { background: #93370d; }
+    .sec-hdr.as { background: #0d6b66; }
+    .sec-hdr.sp { background: #6941c6; }
+
+    .item {
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed #e2dacb;
+    }
+
+    .item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .pin-num {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .item-body {
+      font-size: 10.6px;
+      line-height: 1.28;
+      color: #252f3f;
+    }
+
+    .item-body strong {
+      color: #0e1726;
+      font-weight: 800;
+    }
+
+    .sub-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* FOOTER */
+    .footer {
+      height: 22px;
+      background: #10243d;
+      color: #f3ecdd;
+      border-radius: 2px;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9.2px;
+      font-weight: 700;
+      letter-spacing: 0.45px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="mast-left">
+        <span class="mast-pill">One-Day World Desk</span>
+        <div class="mast-meta">22 Verified Stories · 7 Regions<br />Conflicts, Polls, Law &amp; Sport</div>
+      </div>
+      <div class="mast-center">
+        <div class="mast-kicker">The Global Dispatch</div>
+        <h1 class="mast-date">SATURDAY, 28 NOVEMBER 2026</h1>
+        <div class="mast-sub">ALL EVENTS OCCURRED OR FIRST REPORTED ON 28 NOV 2026 · NUMBERED PINS MAP TO DISPATCHES BELOW</div>
+      </div>
+      <div class="mast-right">
+        <span class="edition-box">EDITION · 28 NOV 2026</span>
+        <div class="scope-note">19:30 UTC cutoff · Verified facts<br />Reuters · AP · BBC · Al Jazeera · F1</div>
+      </div>
+    </header>
+
+    <!-- TOP 6 HERO PICTORIAL STORIES -->
+    <section class="heroes">
+      <!-- #1 Taiwan Elections -->
+      <article class="hero-card as">
+        <div class="hero-head">
+          <div class="tag-wrap">
+            <span class="num-badge bg-as">1</span>
+            <span class="hero-cat">East Asia · Elections</span>
+          </div>
+          <span class="hero-place">Taiwan · 22 Races</span>
+        </div>
+        <svg class="hero-svg" viewBox="0 0 300 76">
+          <rect width="300" height="76" fill="#eef6f5" />
+          <!-- Stylized Taiwan Island -->
+          <path d="M56,10 C67,13 72,22 69,36 C65,51 56,64 47,68 C40,65 38,53 41,38 C43,23 48,14 56,10 Z" fill="#157f3b" stroke="#0d3b2e" stroke-width="1.5" />
+          <path d="M50,12 L68,14 L67,29 L46,27 Z" fill="#1d4ed8" opacity="0.88" />
+          <circle cx="57" cy="18" r="3" fill="#fff" />
+          <circle cx="49" cy="36" r="3" fill="#fde047" />
+          <text x="74" y="21" font-size="8.5" font-weight="800" fill="#1d4ed8">Taipei &amp; New Taipei: KMT Hold</text>
+          <text x="74" y="37" font-size="8.5" font-weight="800" fill="#157f3b">Taichung: DPP Flips City</text>
+          <!-- Bar tally -->
+          <rect x="76" y="47" width="96" height="10" rx="2" fill="#157f3b" />
+          <text x="80" y="55" font-size="8" font-weight="800" fill="#ffffff">DPP: 10 seats (+5)</text>
+          <rect x="176" y="47" width="110" height="10" rx="2" fill="#1d4ed8" />
+          <text x="180" y="55" font-size="8" font-weight="800" fill="#ffffff">KMT: 10–11 · Ind: 1</text>
+          <text x="76" y="70" font-size="8" font-weight="700" fill="#334155">Taipei: Chiang Wan-an 53.7% def. Puma Shen 45.7%</text>
+        </svg>
+        <h2 class="hero-title">Taiwan Local Elections: DPP Doubles Seats to 10; KMT Holds Taipei</h2>
+        <p class="hero-fact"><strong>DPP flips Taichung</strong> to end 8-year KMT rule; KMT keeps Taipei, New Taipei &amp; Taoyuan across ~11,000 local posts.</p>
+      </article>
+
+      <!-- #2 Saudi Coalition & Yemen -->
+      <article class="hero-card me">
+        <div class="hero-head">
+          <div class="tag-wrap">
+            <span class="num-badge bg-me">2</span>
+            <span class="hero-cat">Middle East · Conflict</span>
+          </div>
+          <span class="hero-place">Riyadh – Sanaa</span>
+        </div>
+        <svg class="hero-svg" viewBox="0 0 300 76">
+          <rect width="300" height="76" fill="#fdf2f2" />
+          <!-- Stylized Peninsula backdrop -->
+          <path d="M18,12 L145,10 L175,46 L118,69 L38,68 L20,38 Z" fill="#f3e5d8" stroke="#c8b39c" stroke-width="1.2" />
+          <!-- Riyadh intercept -->
+          <circle cx="102" cy="24" r="6" fill="#1849a9" />
+          <path d="M91,24 A11,11 0 0,1 113,24" fill="none" stroke="#1849a9" stroke-width="2" />
+          <text x="112" y="25" font-size="8.5" font-weight="800" fill="#10243d">RIYADH</text>
+          <!-- Sanaa strikes -->
+          <circle cx="58" cy="54" r="7" fill="none" stroke="#b42318" stroke-width="1.6" />
+          <circle cx="58" cy="54" r="3" fill="#b42318" />
+          <text x="68" y="57" font-size="8.5" font-weight="800" fill="#b42318">SANAA</text>
+          <!-- Missile arc -->
+          <path d="M61,49 Q74,25 97,24" fill="none" stroke="#d92d20" stroke-width="1.8" stroke-dasharray="3 2" />
+          <!-- Right stat cards -->
+          <rect x="184" y="10" width="106" height="26" rx="3" fill="#b42318" />
+          <text x="191" y="22" font-size="10.5" font-weight="900" fill="#ffffff">50 HOUTHI SITES</text>
+          <text x="191" y="32" font-size="7.8" font-weight="700" fill="#fee4e2">Sanaa · Hudaydah · Saada</text>
+          <rect x="184" y="41" width="106" height="26" rx="3" fill="#ffffff" stroke="#d92d20" />
+          <text x="190" y="53" font-size="9.5" font-weight="800" fill="#912018">12+ CIVILIANS HURT</text>
+          <text x="190" y="63" font-size="7.6" font-weight="700" fill="#475467">2nd exchange in 4 days</text>
+        </svg>
+        <h2 class="hero-title">Saudi Strikes Hit 50 Houthi Targets in Yemen After Riyadh Missile</h2>
+        <p class="hero-fact">Coalition hits depots &amp; launch sites across <strong>3 governorates</strong> after Houthi missile toward Riyadh; <strong>12+ hurt</strong> in Sanaa.</p>
+      </article>
+
+      <!-- #3 Ukraine War & Zelenskyy -->
+      <article class="hero-card eu">
+        <div class="hero-head">
+          <div class="tag-wrap">
+            <span class="num-badge bg-eu">3</span>
+            <span class="hero-cat">Europe · War &amp; Diplomacy</span>
+          </div>
+          <span class="hero-place">Kyiv – Washington</span>
+        </div>
+        <svg class="hero-svg" viewBox="0 0 300 76">
+          <rect width="300" height="76" fill="#eef4fc" />
+          <!-- Left: Kyiv radar / drone intercept -->
+          <rect x="8" y="8" width="132" height="60" rx="3" fill="#10243d" />
+          <circle cx="44" cy="42" r="21" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.6" />
+          <circle cx="44" cy="42" r="12" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.8" />
+          <line x1="44" y1="42" x2="60" y2="26" stroke="#fde047" stroke-width="2" />
+          <text x="72" y="25" font-size="12" font-weight="900" fill="#fde047">1,246</text>
+          <text x="72" y="36" font-size="7.5" font-weight="700" fill="#e0f2fe">UAVs Russia claims</text>
+          <text x="72" y="45" font-size="7.5" font-weight="700" fill="#e0f2fe">downed overnight</text>
+          <text x="72" y="59" font-size="8" font-weight="800" fill="#fda29b">Kyiv hit: 1 killed</text>
+          <!-- Right: Zelenskyy quote rebuke -->
+          <rect x="148" y="8" width="144" height="60" rx="3" fill="#ffffff" stroke="#1849a9" stroke-width="1.4" />
+          <rect x="148" y="8" width="144" height="15" fill="#1849a9" />
+          <text x="155" y="19" font-size="8.2" font-weight="800" fill="#ffffff">ZELENSKYY TO BBC / REUTERS</text>
+          <text x="155" y="35" font-size="8.7" font-weight="800" fill="#0e1726">Rebukes Trump calling</text>
+          <text x="155" y="46" font-size="8.7" font-weight="800" fill="#b42318">Putin "my friend"</text>
+          <text x="155" y="60" font-size="7.8" font-weight="700" fill="#475467">Calls remark "strange"</text>
+        </svg>
+        <h2 class="hero-title">Kyiv Hit in Overnight Drone Barrage; Zelenskyy Rebukes Trump</h2>
+        <p class="hero-fact"><strong>Woman killed</strong>, child hurt in Kyiv strike; Russia reports 1,246 drones downed. Zelenskyy hits US posture after China summit.</p>
+      </article>
+
+      <!-- #4 Myanmar & Afghanistan Crises -->
+      <article class="hero-card cr">
+        <div class="hero-head">
+          <div class="tag-wrap">
+            <span class="num-badge bg-cr">4</span>
+            <span class="hero-cat">Asia · Disasters &amp; Conflict</span>
+          </div>
+          <span class="hero-place">Myanmar · Afghanistan</span>
+        </div>
+        <svg class="hero-svg" viewBox="0 0 300 76">
+          <rect width="300" height="76" fill="#fef6ee" />
+          <!-- Left panel Myanmar -->
+          <rect x="8" y="8" width="138" height="60" rx="3" fill="#7a2e0e" />
+          <text x="15" y="21" font-size="8" font-weight="800" fill="#fedf89">MYANMAR AIRSTRIKES</text>
+          <text x="15" y="45" font-size="22" font-weight="900" fill="#ffffff">60+ DEAD</text>
+          <text x="15" y="59" font-size="8" font-weight="700" fill="#fde68a">Shan · Rakhine · Magway (3d)</text>
+          <!-- Right panel Afghanistan -->
+          <rect x="154" y="8" width="138" height="60" rx="3" fill="#fff" stroke="#b54708" stroke-width="1.4" />
+          <text x="161" y="21" font-size="8" font-weight="800" fill="#b54708">ASADABAD DEPOT BLAST</text>
+          <text x="161" y="40" font-size="14" font-weight="900" fill="#b42318">10 Students Killed</text>
+          <text x="161" y="53" font-size="11" font-weight="800" fill="#10243d">110+ Wounded</text>
+          <text x="161" y="63" font-size="7.6" font-weight="700" fill="#475467">Mining explosives near school</text>
+        </svg>
+        <h2 class="hero-title">Myanmar Junta Airstrikes Kill 60+; Kunar School Blast Kills 10</h2>
+        <p class="hero-fact"><strong>Four Myanmar strikes</strong> across 3 regions trigger new UK sanctions; mining explosives blast hits school in <strong>Asadabad, Afghanistan</strong>.</p>
+      </article>
+
+      <!-- #5 Tirana Unrest & Falklands ITLOS -->
+      <article class="hero-card eu">
+        <div class="hero-head">
+          <div class="tag-wrap">
+            <span class="num-badge bg-eu">5</span>
+            <span class="hero-cat">Europe &amp; Law · Unrest &amp; Sea</span>
+          </div>
+          <span class="hero-place">Albania · Falklands</span>
+        </div>
+        <svg class="hero-svg" viewBox="0 0 300 76">
+          <rect width="300" height="76" fill="#f2f4f7" />
+          <!-- Left: Tirana protests -->
+          <rect x="8" y="8" width="138" height="60" rx="3" fill="#ffffff" stroke="#b42318" stroke-width="1.3" />
+          <rect x="8" y="8" width="138" height="15" fill="#b42318" />
+          <text x="14" y="19" font-size="8.2" font-weight="800" fill="#ffffff">TIRANA · ANTI-RAMA PROTEST</text>
+          <!-- Stylized crowd silhouettes -->
+          <circle cx="24" cy="40" r="4" fill="#10243d" /><rect x="20" y="45" width="8" height="12" rx="2" fill="#10243d" />
+          <circle cx="37" cy="38" r="4" fill="#344054" /><rect x="33" y="43" width="8" height="14" rx="2" fill="#344054" />
+          <circle cx="50" cy="41" r="4" fill="#10243d" /><rect x="46" y="46" width="8" height="11" rx="2" fill="#10243d" />
+          <text x="64" y="39" font-size="11" font-weight="900" fill="#b42318">30+ Injured</text>
+          <text x="64" y="51" font-size="8" font-weight="700" fill="#344054">Tear gas &amp; water</text>
+          <text x="64" y="61" font-size="8" font-weight="700" fill="#344054">cannon · 3 arrested</text>
+          <!-- Right: ITLOS Falklands -->
+          <rect x="154" y="8" width="138" height="60" rx="3" fill="#0f2d4a" />
+          <text x="161" y="21" font-size="8" font-weight="800" fill="#93c5fd">ITLOS TRIBUNAL RULING</text>
+          <!-- Stylized offshore rig -->
+          <polygon points="168,54 176,30 184,54" fill="none" stroke="#fde047" stroke-width="1.8" />
+          <line x1="162" y1="54" x2="190" y2="54" stroke="#38bdf8" stroke-width="2.5" />
+          <text x="196" y="38" font-size="9" font-weight="900" fill="#ffffff">Sea Lion Oil</text>
+          <text x="196" y="49" font-size="8" font-weight="700" fill="#bae6fd">Argentina halt</text>
+          <text x="196" y="59" font-size="8.5" font-weight="800" fill="#86efac">bid REJECTED</text>
+        </svg>
+        <h2 class="hero-title">30+ Hurt in Tirana Clashes; UN Sea Tribunal Backs Falklands Oil</h2>
+        <p class="hero-fact"><strong>Thousands demand PM Rama quit</strong> in Albania clashes; ITLOS rejects Argentina bid to suspend UK-Israel <strong>Sea Lion</strong> project.</p>
+      </article>
+
+      <!-- #6 Sports Headlines -->
+      <article class="hero-card sp">
+        <div class="hero-head">
+          <div class="tag-wrap">
+            <span class="num-badge bg-sp">6</span>
+            <span class="hero-cat">World Sports · 28 Nov Results</span>
+          </div>
+          <span class="hero-place">Lusail · Manchester</span>
+        </div>
+        <svg class="hero-svg" viewBox="0 0 300 76">
+          <rect width="300" height="76" fill="#f4f1fb" />
+          <!-- Left: F1 Lusail Pole -->
+          <rect x="8" y="8" width="138" height="60" rx="3" fill="#111827" />
+          <!-- Checkered pattern -->
+          <rect x="13" y="13" width="6" height="6" fill="#fff" /><rect x="19" y="13" width="6" height="6" fill="#4b5563" />
+          <rect x="13" y="19" width="6" height="6" fill="#4b5563" /><rect x="19" y="19" width="6" height="6" fill="#fff" />
+          <text x="30" y="21" font-size="8.2" font-weight="800" fill="#2dd4bf">F1 QATAR GP POLE</text>
+          <text x="14" y="38" font-size="11" font-weight="900" fill="#ffffff">1. G. RUSSELL 1:21.695</text>
+          <text x="14" y="50" font-size="8.2" font-weight="700" fill="#99f6e4">2. K. Antonelli (+0.128s)</text>
+          <text x="14" y="61" font-size="8.2" font-weight="700" fill="#fcd34d">3. L. Norris · 4. O. Piastri</text>
+          <!-- Right: Man Utd 0-4 Brentford -->
+          <rect x="154" y="8" width="138" height="60" rx="3" fill="#ffffff" stroke="#6941c6" stroke-width="1.3" />
+          <rect x="154" y="8" width="138" height="15" fill="#6941c6" />
+          <text x="160" y="19" font-size="8.2" font-weight="800" fill="#ffffff">PREMIER LEAGUE UPSET</text>
+          <text x="162" y="40" font-size="11" font-weight="900" fill="#0e1726">MAN UTD  0–4  BRENTFORD</text>
+          <text x="162" y="53" font-size="8" font-weight="700" fill="#b42318">Wilson x2 · Ajer · Schade</text>
+          <text x="162" y="63" font-size="7.8" font-weight="700" fill="#475467">Shock defeat at Old Trafford</text>
+        </svg>
+        <h2 class="hero-title">Russell Leads Mercedes 1–2 at Qatar F1; Brentford Stuns Man Utd 4–0</h2>
+        <p class="hero-fact"><strong>George Russell</strong> claims Lusail pole ahead of Antonelli &amp; Norris; <strong>Brentford</strong> thrash Man Utd 4–0 at Old Trafford.</p>
+      </article>
+    </section>
+
+    <!-- GLOBAL ATLAS MAP STRIP -->
+    <section class="atlas-band">
+      <div class="atlas-map-wrap">
+        <span class="atlas-map-title">Global Dispatch Atlas · 22 Locations · 28 Nov 2026</span>
+        <svg viewBox="0 0 740 162" preserveAspectRatio="xMidYMid meet">
+          <!-- Ocean subtle grid lines -->
+          <line x1="0" y1="81" x2="760" y2="81" stroke="#d0deea" stroke-width="0.8" stroke-dasharray="4 3" />
+          <line x1="380" y1="0" x2="380" y2="162" stroke="#d0deea" stroke-width="0.8" stroke-dasharray="4 3" />
+          <line x1="0" y1="42" x2="760" y2="42" stroke="#dce7f1" stroke-width="0.6" />
+          <line x1="0" y1="120" x2="760" y2="120" stroke="#dce7f1" stroke-width="0.6" />
+
+          <!-- Simplified Crisp Continents -->
+          <!-- North America -->
+          <path d="M58,24 L152,16 L214,24 L232,42 L198,66 L176,74 L162,88 L142,84 L122,68 L98,62 L76,48 Z" fill="#dfd5c3" stroke="#b3a58e" stroke-width="1" />
+          <!-- Greenland -->
+          <path d="M236,8 L278,8 L266,28 L240,26 Z" fill="#dfd5c3" stroke="#b3a58e" stroke-width="1" />
+          <!-- Caribbean -->
+          <ellipse cx="204" cy="78" rx="14" ry="4" fill="#dfd5c3" stroke="#b3a58e" stroke-width="0.8" />
+          <!-- South America -->
+          <path d="M188,88 L226,92 L252,112 L236,142 L212,158 L196,154 L192,126 L180,104 Z" fill="#dfd5c3" stroke="#b3a58e" stroke-width="1" />
+          <!-- UK / Ireland -->
+          <path d="M332,33 L344,31 L345,45 L333,46 Z" fill="#dfd5c3" stroke="#b3a58e" stroke-width="0.9" />
+          <!-- Continental Europe -->
+          <path d="M348,26 L418,18 L434,36 L422,58 L392,62 L354,58 L345,46 Z" fill="#dfd5c3" stroke="#b3a58e" stroke-width="1" />
+          <!-- Africa -->
+          <path d="M346,66 L416,66 L444,86 L432,126 L402,148 L380,144 L366,112 L338,94 Z" fill="#dfd5c3" stroke="#b3a58e" stroke-width="1" />
+          <!-- Middle East & Asia -->
+          <path d="M424,22 L548,16 L662,28 L684,48 L644,72 L614,96 L574,98 L544,86 L508,84 L468,78 L432,64 L424,42 Z" fill="#dfd5c3" stroke="#b3a58e" stroke-width="1" />
+          <!-- Japan / Taiwan -->
+          <path d="M674,44 L682,42 L680,58 L671,60 Z" fill="#dfd5c3" stroke="#b3a58e" stroke-width="0.8" />
+          <ellipse cx="648" cy="72" rx="4" ry="7" fill="#0d6b66" stroke="#fff" stroke-width="0.8" />
+          <!-- SE Asia Islands -->
+          <path d="M582,102 L630,104 L622,114 L578,110 Z" fill="#dfd5c3" stroke="#b3a58e" stroke-width="0.8" />
+          <!-- Australia -->
+          <path d="M618,118 L682,116 L694,138 L664,152 L622,146 Z" fill="#dfd5c3" stroke="#b3a58e" stroke-width="1" />
+
+          <!-- NUMBERED LOCATION PINS (Heroes = r 8.5 w/ white ring; Dispatches = r 7) -->
+          <!-- Americas -->
+          <g><circle cx="152" cy="40" r="7" fill="#1849a9" stroke="#fff" stroke-width="1.2" /><text x="152" y="43" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">12</text></g>
+          <g><circle cx="192" cy="54" r="7" fill="#175cd3" stroke="#fff" stroke-width="1.2" /><text x="192" y="57" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">13</text></g>
+          <g><circle cx="212" cy="77" r="7" fill="#175cd3" stroke="#fff" stroke-width="1.2" /><text x="212" y="80" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">15</text></g>
+          <g><circle cx="218" cy="122" r="7" fill="#175cd3" stroke="#fff" stroke-width="1.2" /><text x="218" y="125" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">14</text></g>
+          <g><circle cx="232" cy="152" r="8.5" fill="#1849a9" stroke="#fde047" stroke-width="1.8" /><text x="232" y="155" text-anchor="middle" font-size="8.8" font-weight="900" fill="#fff">5</text></g>
+
+          <!-- Europe & Africa -->
+          <g><circle cx="337" cy="36" r="7" fill="#1849a9" stroke="#fff" stroke-width="1.2" /><text x="337" y="39" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">10</text></g>
+          <g><circle cx="338" cy="52" r="8.5" fill="#6941c6" stroke="#fde047" stroke-width="1.8" /><text x="338" y="55" text-anchor="middle" font-size="8.8" font-weight="900" fill="#fff">6</text></g>
+          <g><circle cx="358" cy="41" r="7" fill="#0d6b66" stroke="#fff" stroke-width="1.2" /><text x="358" y="44" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">20</text></g>
+          <g><circle cx="394" cy="56" r="8" fill="#1849a9" stroke="#fde047" stroke-width="1.5" /><text x="394" y="59" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fff">5</text></g>
+          <g><circle cx="406" cy="40" r="8.5" fill="#1849a9" stroke="#fde047" stroke-width="1.8" /><text x="406" y="43" text-anchor="middle" font-size="8.8" font-weight="900" fill="#fff">3</text></g>
+          <g><circle cx="426" cy="48" r="7" fill="#1849a9" stroke="#fff" stroke-width="1.2" /><text x="426" y="51" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">11</text></g>
+          <g><circle cx="352" cy="70" r="7" fill="#93370d" stroke="#fff" stroke-width="1.2" /><text x="352" y="73" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">18</text></g>
+          <g><circle cx="342" cy="88" r="7" fill="#6941c6" stroke="#fff" stroke-width="1.2" /><text x="342" y="91" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">22</text></g>
+          <g><circle cx="408" cy="88" r="7" fill="#93370d" stroke="#fff" stroke-width="1.2" /><text x="408" y="91" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">16</text></g>
+          <g><circle cx="398" cy="138" r="7" fill="#93370d" stroke="#fff" stroke-width="1.2" /><text x="398" y="141" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">17</text></g>
+
+          <!-- Middle East -->
+          <g><circle cx="430" cy="64" r="7" fill="#b42318" stroke="#fff" stroke-width="1.2" /><text x="430" y="67" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">7</text></g>
+          <g><circle cx="445" cy="66" r="7" fill="#b42318" stroke="#fff" stroke-width="1.2" /><text x="445" y="69" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">8</text></g>
+          <g><circle cx="454" cy="80" r="8.5" fill="#b42318" stroke="#fde047" stroke-width="1.8" /><text x="454" y="83" text-anchor="middle" font-size="8.8" font-weight="900" fill="#fff">2</text></g>
+          <g><circle cx="472" cy="70" r="7" fill="#6941c6" stroke="#fff" stroke-width="1.2" /><text x="472" y="73" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">6</text></g>
+
+          <!-- South & East Asia -->
+          <g><circle cx="512" cy="60" r="8" fill="#b54708" stroke="#fde047" stroke-width="1.5" /><text x="512" y="63" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fff">4</text></g>
+          <g><circle cx="526" cy="64" r="7" fill="#b42318" stroke="#fff" stroke-width="1.2" /><text x="526" y="67" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">9</text></g>
+          <g><circle cx="550" cy="79" r="7" fill="#0d6b66" stroke="#fff" stroke-width="1.2" /><text x="550" y="82" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">21</text></g>
+          <g><circle cx="585" cy="75" r="8.5" fill="#b54708" stroke="#fde047" stroke-width="1.8" /><text x="585" y="78" text-anchor="middle" font-size="8.8" font-weight="900" fill="#fff">4</text></g>
+          <g><circle cx="604" cy="82" r="7" fill="#0d6b66" stroke="#fff" stroke-width="1.2" /><text x="604" y="85" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">19</text></g>
+          <g><circle cx="648" cy="72" r="8.5" fill="#0d6b66" stroke="#fde047" stroke-width="1.8" /><text x="648" y="75" text-anchor="middle" font-size="8.8" font-weight="900" fill="#fff">1</text></g>
+        </svg>
+      </div>
+
+      <aside class="atlas-sidebar">
+        <div>
+          <div class="sidebar-head">REGIONS &amp; BEATS (28 NOV)</div>
+          <div class="legend-grid">
+            <div class="legend-item"><span class="dot bg-me"></span>Middle East (2,7–9)</div>
+            <div class="legend-item"><span class="dot bg-eu"></span>Europe/Law (3,5,10–12)</div>
+            <div class="legend-item"><span class="dot bg-as"></span>Asia-Pac (1,19–21)</div>
+            <div class="legend-item"><span class="dot bg-cr"></span>Crises (4)</div>
+            <div class="legend-item"><span class="dot bg-am"></span>Americas (5,13–15)</div>
+            <div class="legend-item"><span class="dot bg-af"></span>Africa/Energy (16–18)</div>
+            <div class="legend-item"><span class="dot bg-sp"></span>Global Sports (6,22)</div>
+            <div class="legend-item"><span class="dot" style="background:#fde047;border:1.5px solid #10243d;"></span>Gold ring = Hero</div>
+          </div>
+        </div>
+        <div class="pulse-box">
+          <div class="pulse-title">Key Figures · 28 Nov 2026</div>
+          <div class="pulse-row">
+            <strong>60+</strong> killed in Myanmar · <strong>10</strong> dead, <strong>110</strong> hurt in Kunar<br />
+            <strong>50</strong> Houthi sites struck · <strong>10–10</strong> DPP/KMT seats in Taiwan<br />
+            <strong>100k</strong> UK reservist letters · <strong>0–4</strong> Man Utd vs Brentford
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 16 REGIONAL DISPATCHES (4 COLUMNS) -->
+    <section class="dispatches">
+      <!-- Column 1: Middle East + Europe 10 -->
+      <div class="col">
+        <div class="sub-block">
+          <div class="sec-hdr me"><span>Middle East</span><span>#7–9</span></div>
+          <div class="item">
+            <span class="pin-num bg-me">7</span>
+            <p class="item-body"><strong>Gaza City:</strong> Israeli drone strike outside clearly marked MSF clinic kills 2 MSF security guards; Israel claims Hamas links, MSF says unarmed staff.</p>
+          </div>
+          <div class="item">
+            <span class="pin-num bg-me">8</span>
+            <p class="item-body"><strong>Israel:</strong> Caretaker PM Benjamin Netanyahu floats unity rotation letting opposition's Gadi Eisenkot serve first; opposition rejects offer.</p>
+          </div>
+          <div class="item">
+            <span class="pin-num bg-me">9</span>
+            <p class="item-body"><strong>Islamabad:</strong> Saudi Arabia, Pakistan &amp; Türkiye hold 2nd Strategic Meeting of Makkah Defense Alliance on collective deterrence.</p>
+          </div>
+        </div>
+        <div class="sub-block">
+          <div class="sec-hdr eu"><span>Europe · Defense</span><span>#10</span></div>
+          <div class="item">
+            <span class="pin-num bg-eu">10</span>
+            <p class="item-body"><strong>United Kingdom:</strong> MoD mails readiness letters to ~100,000 Strategic Reserve veterans amid heightened European security threats.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: Europe 11-12 + Americas 13-14 -->
+      <div class="col">
+        <div class="sub-block">
+          <div class="sec-hdr eu"><span>Europe &amp; Security</span><span>#11–12</span></div>
+          <div class="item">
+            <span class="pin-num bg-eu">11</span>
+            <p class="item-body"><strong>Berdiansk:</strong> Ukrainian strike hits base of Russia's elite "Rubicon" drone unit in occupied Zaporizhzhia &amp; Kursk logistics hub.</p>
+          </div>
+          <div class="item">
+            <span class="pin-num bg-eu">12</span>
+            <p class="item-body"><strong>Holodomor Day:</strong> Canada PM Mark Carney &amp; leaders commemorate 28 Nov Holodomor Memorial Day, linking 1932–33 famine to Ukraine aid.</p>
+          </div>
+        </div>
+        <div class="sub-block">
+          <div class="sec-hdr am"><span>Americas</span><span>#13–14</span></div>
+          <div class="item">
+            <span class="pin-num bg-am">13</span>
+            <p class="item-body"><strong>US Northeast:</strong> Hundreds of thousands remain without power across PA, NJ &amp; NY after severe post-Thanksgiving winter storm.</p>
+          </div>
+          <div class="item">
+            <span class="pin-num bg-am">14</span>
+            <p class="item-body"><strong>Paraguay:</strong> Ex-Economy Minister Carlos Fernández Valdovinos surrenders to police in probe over Ueno Bank collapse locking savings.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 3: Americas 15 + Africa & Energy 16-18 -->
+      <div class="col">
+        <div class="sub-block">
+          <div class="sec-hdr am"><span>Caribbean Protest</span><span>#15</span></div>
+          <div class="item">
+            <span class="pin-num bg-am">15</span>
+            <p class="item-body"><strong>Puerto Rico:</strong> Thousands march in San Juan "Day of National Outrage" over record electricity prices, inflation &amp; grid failures.</p>
+          </div>
+        </div>
+        <div class="sub-block">
+          <div class="sec-hdr af"><span>Africa &amp; Energy</span><span>#16–18</span></div>
+          <div class="item">
+            <span class="pin-num bg-af">16</span>
+            <p class="item-body"><strong>Sudan / The Hague:</strong> Sudan loses OPCW Executive Council seat over civil-war chemical allegations; IOM flags mass Kordofan displacement.</p>
+          </div>
+          <div class="item">
+            <span class="pin-num bg-af">17</span>
+            <p class="item-body"><strong>South Africa:</strong> ActionSA wins Johannesburg &amp; Tshwane metro deals; nation holds state funeral for ex-Deputy Pres. Mlambo-Ngcuka.</p>
+          </div>
+          <div class="item">
+            <span class="pin-num bg-af">18</span>
+            <p class="item-body"><strong>Rabat, Morocco:</strong> Northern Africa Inclusive Energy Summit concludes on grid alignment &amp; clean power access.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 4: Asia-Pac 19-21 + Global Sports 22 -->
+      <div class="col">
+        <div class="sub-block">
+          <div class="sec-hdr as"><span>Asia-Pacific &amp; Tech</span><span>#19–21</span></div>
+          <div class="item">
+            <span class="pin-num bg-as">19</span>
+            <p class="item-body"><strong>Hanoi, Vietnam:</strong> 12th CLMV Summit adopts pact on Mekong water security, disaster warnings &amp; ASEAN connectivity.</p>
+          </div>
+          <div class="item">
+            <span class="pin-num bg-as">20</span>
+            <p class="item-body"><strong>UK / Myanmar:</strong> Britain sanctions 5 Myanmar junta commanders and formally recognizes the Rohingya genocide.</p>
+          </div>
+          <div class="item">
+            <span class="pin-num bg-as">21</span>
+            <p class="item-body"><strong>India–Vietnam:</strong> BioE3 biotech talks advance joint work on gene-edited climate-resilient crops &amp; vaccines.</p>
+          </div>
+        </div>
+        <div class="sub-block">
+          <div class="sec-hdr sp"><span>Global Sports</span><span>#22</span></div>
+          <div class="item">
+            <span class="pin-num bg-sp">22</span>
+            <p class="item-body"><strong>28 Nov Roundup:</strong> Senegal opens host Beach Soccer AFCON; Iran tops Japan in AFC final; Bremen 3–3 Gladbach; Brest 1–0 Paris FC; UK Snooker opens; U-17 R32 sets Arg–Mex.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span>SATURDAY, 28 NOVEMBER 2026 · GLOBAL BROADSHEET</span>
+      <span>22 VERIFIED EVENTS · 7 REGIONS · NO SPECULATION · NO EARLIER-DAY FILLER</span>
+    </footer>
+  </div>
+</body>
+</html>
